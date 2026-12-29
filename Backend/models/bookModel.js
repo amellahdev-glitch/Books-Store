@@ -20,4 +20,4 @@ const bookShema = mongoose.Schema(
 );
 
 const book = mongoose.model("book", bookShema);
-module.exports = { book };
+module.exports = book ;
