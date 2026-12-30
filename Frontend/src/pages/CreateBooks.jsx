@@ -23,7 +23,8 @@ export default function CreateBooks() {
     if (
       data.title.trim() === "" ||
       data.author.trim() === "" ||
-      !data.publishYear
+      data.publishYear < 1000 ||
+      data.publishYear > 9999
     ) {
       console.log("Please fill in all fields");
       setLoading(false);
@@ -34,14 +35,15 @@ export default function CreateBooks() {
       .post("http://localhost:3000/books/add", data)
       .then((res) => {
         console.log("data created " + res.data);
-        setLoading(false);
         setTitle("");
         setAuthor("");
-        setPubY(0);
+        setPubY();
       })
       .catch((err) => {
-        setLoading(false);
         console.log(err);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
@@ -57,7 +59,8 @@ export default function CreateBooks() {
             <label htmlFor="title">Title</label>
             <input
               id="title"
-              type="text"
+                          type="text"
+                          value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
           </div>
@@ -66,7 +69,8 @@ export default function CreateBooks() {
             <label htmlFor="author">Author</label>
             <input
               id="author"
-              type="text"
+                          type="text"
+                          value={author}
               onChange={(e) => setAuthor(e.target.value)}
             />
           </div>
@@ -75,13 +79,15 @@ export default function CreateBooks() {
             <label htmlFor="pubY">year of publish</label>
             <input
               id="pubY"
-              type="number"
+                          type="number"
+                          value={pubY}
+                          min="0"
               onChange={(e) => setPubY(e.target.value)}
             />
           </div>
 
           <div className="d-flex justify-content-between">
-            <button type="submit" onClick={HandleCreate} disabled={loading}>
+            <button type="submit" disabled={loading}>
               {loading ? <Spinner /> : "Save"}
             </button>
           </div>
