@@ -2,12 +2,14 @@ import React, { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import Spinner from "../components/Spinner";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export default function CreateBooks() {
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [pubY, setPubY] = useState(0);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate()
 
   const HandleCreate = (e) => {
     e.preventDefault();
@@ -37,7 +39,8 @@ export default function CreateBooks() {
         console.log("data created " + res.data);
         setTitle("");
         setAuthor("");
-        setPubY();
+        setPubY(0);
+        navigate("/")
       })
       .catch((err) => {
         console.log(err);

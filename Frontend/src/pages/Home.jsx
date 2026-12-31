@@ -48,7 +48,7 @@ export default function Home() {
                   <td className="">{book.publishYear}</td>
                   <td>
                     <div className="d-flex gap-2">
-                      <Link className="btn-outline theme-warning text-decoration-none border-0">
+                      <Link to={`/update/${book._id}`} className="btn-outline theme-warning text-decoration-none border-0">
                         edit✎
                       </Link>
                       <Link
@@ -65,6 +65,7 @@ export default function Home() {
           </table>
         )}
       </div>
+      <Link to={'/create'} className="btn bg-secondary">add a book</Link>
     </div>
   );
 }
