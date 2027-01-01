@@ -4,15 +4,15 @@ const bookShema = mongoose.Schema(
   {
     title: {
       type: String,
-      require: true,
+      required: true,
     },
     author: {
       type: String,
-      require: true,
+      required: true,
     },
     publishYear: {
       type: Number,
-      require: true,
+      required: true,
     },
   },
 

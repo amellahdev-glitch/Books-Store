@@ -55,6 +55,11 @@ router.put("/update/:id", async (req, res) => {
   try {
     const id = req.params.id;
     const updatedBook = await book.findByIdAndUpdate(id, req.body);
+
+    if (!updatedBook) {
+      return res.status(404).json({message: 'book not found'})
+    }
+
     res.status(200).json(updatedBook);
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -66,6 +71,11 @@ router.delete("/delete/:id", async (req, res) => {
   try {
     const id = req.params.id;
     const deletedBook = await book.findByIdAndDelete(id);
+
+    if (!deletedBook) {
+      return res.status(404).json({message: 'book not found'})
+    }
+
     res.status(200).json(deletedBook);
   } catch (err) {
     res.status(500).json({ message: err.message });

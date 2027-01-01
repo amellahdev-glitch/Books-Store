@@ -84,7 +84,8 @@ export default function CreateBooks() {
               id="pubY"
                           type="number"
                           value={pubY}
-                          min="0"
+              min="1000"
+              max="9999"
               onChange={(e) => setPubY(e.target.value)}
             />
           </div>

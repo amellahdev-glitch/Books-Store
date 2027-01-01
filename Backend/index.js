@@ -12,9 +12,9 @@ app.use("/books", bookRoute);
 
 // connection with the data base
 mongoose
-  .connect("mongodb://admin:admin@localhost:27017/?authSource=admin")
+  .connect(process.env.MONGO_URI)
   .then(() => {
-    app.listen(3000, () => {
+    app.listen(process.env.PORT, () => {
       console.log("http://localhost:3000/books");
     });
     console.log("connected");
